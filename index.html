@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ANIGOON RUN: CLASSIC</title>
+    
+    <!-- FIREBASE (COMPATIBILITÉ) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="sfx-jump" src="jump.mp3"></audio>
+    <audio id="sfx-collect" src="yippee.mp3"></audio>
+    <audio id="sfx-die" src="vine-boom.mp3"></audio>
+
+    <div id="score">Score: 0</div>
+    <div id="invincible-timer" style="display: none;">ANIMAL GOON: 5</div>
+
+    <div id="game-container">
+        <div id="background-layer"></div>
+        <img id="player" src="70789_v9_bb-removebg-preview.png" alt="Player">
+        <div id="ground"></div>
+    </div>
+
+    <!-- MENU -->
+    <div id="character-menu">
+        <h2>ANIGOON RUN</h2>
+        
+        <div class="profile-section">
+            <div class="pfp-upload" onclick="document.getElementById('pfp-input').click()">
+                <img id="pfp-preview" src="https://api.dicebear.com/7.x/pixel-art/svg?seed=KD" alt="PFP">
+                <span>+</span>
+            </div>
+            <input type="file" id="pfp-input" accept="image/*" style="display: none;">
+            
+            <div class="input-group">
+                <label>WHO IS COOKING?</label>
+                <input type="text" id="username-input" placeholder="ENTER NAME" maxlength="12">
+            </div>
+        </div>
+
+        <h3>CHOOSE YOUR LEGEND</h3>
+        <div class="options">
+            <div class="char-card" onclick="selectCharacter(event, '70789_v9_bb-removebg-preview.png')">
+                <img src="70789_v9_bb-removebg-preview.png" alt="Original">
+            </div>
+            <div class="char-card" onclick="selectCharacter(event, 'téléchargement.jpg')">
+                <img src="téléchargement.jpg" alt="Face">
+            </div>
+            <div class="char-card" onclick="selectCharacter(event, 'téléchargement (2).jpg')">
+                <img src="téléchargement (2).jpg" alt="Pig">
+            </div>
+        </div>
+        <p class="blink">TAP TO START</p>
+        
+        <button id="btn-show-leaderboard" class="retro-btn" onclick="showLeaderboard()">🏆 ONLINE RANK</button>
+    </div>
+
+    <div id="info-screen" style="display: none;">
+        <h1 style="color: red;">COOKED!</h1>
+        <p>SCORE: <span id="final-score">0</span></p>
+        <p class="blink">TAP TO RESTART</p>
+        <button class="retro-btn" onclick="showLeaderboard()">🏆 RANKS</button>
+    </div>
+
+    <div id="leaderboard-modal" style="display: none;">
+        <h2>GLOBAL RIZZLERS</h2>
+        <ul id="leaderboard-list"><li>Loading...</li></ul>
+        <button class="retro-btn" onclick="document.getElementById('leaderboard-modal').style.display='none'">CLOSE</button>
+    </div>
+
+    <div id="drop-prompt">(PC: Drop image to play!)</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

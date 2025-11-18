@@ -1,0 +1,125 @@
+/* --- GLOBAL --- */
+body {
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; width: 100vw;
+    background: linear-gradient(#4facfe, #00f2fe);
+    margin: 0; font-family: 'Press Start 2P', cursive;
+    overflow: hidden; user-select: none; touch-action: none;
+}
+
+.shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes shake {
+    10%, 90% { transform: translate3d(-4px, 0, 0); }
+    20%, 80% { transform: translate3d(8px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-12px, 0, 0); }
+}
+.deep-fried { filter: contrast(200%) saturate(300%) brightness(1.2) sepia(30%) !important; }
+
+body.pro-mode { background: linear-gradient(#3e0000, #1a0000); }
+body.pro-mode #score, body.pro-mode #invincible-timer { color: #fff; text-shadow: 2px 2px 0px #ff0000; }
+body.pro-mode #ground { filter: grayscale(1) contrast(2); }
+body.pro-mode .obstacle { filter: hue-rotate(180deg) brightness(1.5); box-shadow: 0 0 10px #ff0000; }
+
+#score { position: absolute; top: 20px; left: 20px; font-size: 1.2em; color: #333; z-index: 10; }
+#invincible-timer { position: absolute; top: 60px; left: 20px; font-size: 1em; color: #b026ff; text-shadow: 2px 2px #000; z-index: 10; font-weight: bold; }
+
+#game-container { width: 100%; height: 100%; position: absolute; bottom: 0; overflow: hidden; }
+#ground {
+    position: absolute; bottom: 0; left: 0; width: 200%; height: 10vh;
+    background: repeating-linear-gradient(45deg, #8b4513, #8b4513 10px, #6b4a2f 10px, #6b4a2f 20px);
+    z-index: 2; animation: scrollGround 2s linear infinite; animation-play-state: paused;
+}
+@keyframes scrollGround { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+#background-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+.cloud {
+    position: absolute; background: rgba(255, 255, 255, 0.8); border-radius: 20px; padding: 5px 15px;
+    color: #000; font-family: Arial, sans-serif; font-weight: bold; font-size: 14px;
+    white-space: nowrap; z-index: 0; text-transform: uppercase; box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+/* JOUEUR - Taille Standard */
+#player {
+    width: 60px; height: 60px; object-fit: contain; 
+    position: absolute; bottom: 10vh; left: 15%; z-index: 3;
+    filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.2)); transition: transform 0.1s;
+}
+#player.invisible { opacity: 0.8; filter: hue-rotate(90deg) drop-shadow(0 0 20px #b026ff); animation: pulseInvincible 0.2s infinite alternate; }
+@keyframes pulseInvincible { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+/* OBSTACLES - Plus petits pour faciliter le saut */
+.obstacle {
+    width: 40px; height: 60px;
+    background-color: #28a745; position: absolute; bottom: 10vh; left: 100%;
+    z-index: 2; border: 2px solid #000; box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+    border-top-left-radius: 5px; border-top-right-radius: 5px;
+}
+
+.powerup {
+    width: 50px; height: 50px; position: absolute; left: 100%; z-index: 2;
+    background-image: url('33448-removebg-preview.png'); background-size: contain; background-repeat: no-repeat; background-position: center;
+    animation: floatItem 0.5s ease-in-out infinite alternate; filter: drop-shadow(0 0 5px #fff);
+}
+@keyframes floatItem { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+/* UI STYLES */
+.profile-section { display: flex; align-items: center; gap: 15px; width: 100%; justify-content: center; margin-bottom: 15px; }
+.pfp-upload {
+    width: 60px; height: 60px; border-radius: 50%; border: 3px solid #fff;
+    overflow: hidden; cursor: pointer; position: relative; background: #333; flex-shrink: 0;
+}
+.pfp-upload img { width: 100%; height: 100%; object-fit: cover; }
+.pfp-upload span {
+    position: absolute; bottom: 0; right: 0; background: #ffcc00; color: #000;
+    font-size: 12px; width: 15px; height: 15px; display: flex; justify-content: center; align-items: center;
+}
+
+#character-menu, #info-screen, #leaderboard-modal {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9); padding: 20px; border-radius: 20px; border: 4px solid #fff;
+    z-index: 100; color: #fff; text-align: center; width: 90%; max-width: 400px;
+    display: flex; flex-direction: column; gap: 15px; align-items: center; touch-action: auto;
+}
+#character-menu h2 { color: #ffcc00; text-shadow: 4px 4px #000; margin: 0; font-size: 1em; }
+#character-menu h3 { font-size: 0.7em; color: #aaa; }
+
+.input-group { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+.input-group input {
+    padding: 15px; font-family: 'Press Start 2P', cursive; text-align: center; font-size: 1em;
+    border: 2px solid #fff; background: #222; color: #fff; text-transform: uppercase; touch-action: auto;
+}
+
+.options { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.char-card {
+    width: 70px; height: 70px; background: #fff; border: 4px solid #555; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; overflow: hidden;
+}
+.char-card:active { border-color: #ffcc00; transform: scale(0.95); }
+.char-card img { width: 100%; height: 100%; object-fit: cover; }
+
+.retro-btn {
+    background: #ffcc00; border: 4px solid #000; padding: 15px 20px;
+    font-family: 'Press Start 2P', cursive; cursor: pointer; color: #000; font-size: 0.9em;
+    box-shadow: 4px 4px 0 #fff; margin-top: 5px; width: 100%;
+}
+.retro-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #fff; }
+
+#leaderboard-list {
+    list-style: none; padding: 0; margin: 0; width: 100%;
+    max-height: 150px; overflow-y: auto; text-align: left;
+}
+#leaderboard-list li {
+    padding: 10px; border-bottom: 1px solid #444; font-size: 0.7em;
+    display: flex; align-items: center; justify-content: space-between;
+}
+#leaderboard-list li:nth-child(1) { color: gold; }
+.rank-pfp {
+    width: 30px; height: 30px; border-radius: 50%; object-fit: cover; margin-right: 10px; vertical-align: middle; border: 1px solid #fff;
+}
+.rank-info { display: flex; align-items: center; }
+.blink { animation: blinker 1s linear infinite; font-size: 0.7em; color: #aaa; }
+@keyframes blinker { 50% { opacity: 0; } }
+#drop-prompt {
+    display: block; position: absolute; bottom: 10px; width: 100%; text-align: center;
+    color: #333; font-size: 0.6em; z-index: 20; opacity: 0.7;
+}
